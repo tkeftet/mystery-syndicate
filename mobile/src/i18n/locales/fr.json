@@ -310,6 +310,14 @@
   "notifications": {
     "channelDefault": "Alertes d'enquête"
   },
+  "update": {
+    "requiredTitle": "Mise à jour requise",
+    "requiredMessage": "Cette version de Mystery Syndicate n'est plus prise en charge. Mettez à jour pour continuer à jouer.",
+    "availableTitle": "Mise à jour disponible",
+    "availableMessage": "La version {{version}} est disponible, avec de nouvelles enquêtes et des correctifs.",
+    "updateNow": "Mettre à jour",
+    "later": "Plus tard"
+  },
   "tabs": {
     "home": "Accueil",
     "play": "Jouer",

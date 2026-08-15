@@ -310,6 +310,14 @@
   "notifications": {
     "channelDefault": "Case Alerts"
   },
+  "update": {
+    "requiredTitle": "Update Required",
+    "requiredMessage": "This version of Mystery Syndicate is no longer supported. Update to keep playing.",
+    "availableTitle": "Update Available",
+    "availableMessage": "Version {{version}} is out with new cases and fixes.",
+    "updateNow": "Update Now",
+    "later": "Later"
+  },
   "tabs": {
     "home": "Home",
     "play": "Play",

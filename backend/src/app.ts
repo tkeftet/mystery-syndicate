@@ -24,6 +24,7 @@ import { achievementsRouter } from "./modules/achievements";
 import { agenciesRouter } from "./modules/agencies";
 import { dailyLoginRouter } from "./modules/dailyLogin";
 import { cosmeticsRouter } from "./modules/cosmetics";
+import { appVersionRouter } from "./modules/appVersion";
 
 export function createApp() {
   const app = express();
@@ -75,6 +76,8 @@ export function createApp() {
   app.use("/api/v1/agencies", agenciesRouter);
   app.use("/api/v1/daily-login", dailyLoginRouter);
   app.use("/api/v1/cosmetics", cosmeticsRouter);
+  // Public: the update gate must reach signed-out / expired-token clients too.
+  app.use("/api/v1/app", appVersionRouter);
 
   // Dev-only manual push trigger (GET http://<host>:4000/api/v1/notifications/test)
   if (process.env.NODE_ENV !== "production") {

@@ -310,6 +310,14 @@
   "notifications": {
     "channelDefault": "تنبيهات القضايا"
   },
+  "update": {
+    "requiredTitle": "التحديث مطلوب",
+    "requiredMessage": "هذه النسخة من Mystery Syndicate لم تعد مدعومة. حدّث التطبيق لمواصلة اللعب.",
+    "availableTitle": "يتوفر تحديث",
+    "availableMessage": "الإصدار {{version}} متاح الآن مع قضايا جديدة وإصلاحات.",
+    "updateNow": "حدّث الآن",
+    "later": "لاحقًا"
+  },
   "tabs": {
     "home": "الرئيسية",
     "play": "اللعب",

@@ -29,6 +29,7 @@ import { syncPushToken } from "./src/services/notifications";
 import { initializeAds } from "./src/services/ads";
 import { heartbeatApi } from "./src/features/friends/friends.service";
 import { ErrorBoundary } from "./src/components/ErrorBoundary";
+import { UpdateGate } from "./src/components/UpdateGate";
 import { initMonitoring } from "./src/services/monitoring";
 import { initI18n } from "./src/i18n";
 
@@ -86,7 +87,18 @@ export default function App() {
       <SafeAreaProvider>
         <ErrorBoundary>
           <QueryClientProvider client={queryClient}>
-            {fontsLoaded && i18nReady ? <AppContent /> : <LoadingScreen />}
+            {/* UpdateGate wraps AppContent (not the LoadingScreen) so its popup
+                text is only ever rendered once i18n has resolved — otherwise the
+                prompt could flash raw translation keys. It still sits above the
+                navigators, so a forced update blocks the app whether the user is
+                signed in, signed out, or mid-onboarding. */}
+            {fontsLoaded && i18nReady ? (
+              <UpdateGate>
+                <AppContent />
+              </UpdateGate>
+            ) : (
+              <LoadingScreen />
+            )}
           </QueryClientProvider>
         </ErrorBoundary>
       </SafeAreaProvider>
