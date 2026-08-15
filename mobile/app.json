@@ -2,7 +2,7 @@
   "expo": {
     "name": "Mystery Syndicate",
     "slug": "mobile",
-    "version": "1.5.9",
+    "version": "1.7.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -34,7 +34,14 @@
     },
     "plugins": [
       "expo-font",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#D4A84B",
+          "defaultChannel": "default"
+        }
+      ],
       [
         "react-native-google-mobile-ads",
         {

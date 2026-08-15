@@ -9,7 +9,7 @@ import {
   RefreshControl,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -189,9 +189,22 @@ export function HomeScreen() {
   const [tab, setTab] = React.useState<"daily" | "quick" | "previous">("daily");
   const timeLeft = useCountdown();
 
-  const { data: todayCase, isLoading: loadingToday } = useTodayCase();
-  const { data: recentCases } = useRecentCases();
-  const { data: minis } = useTodayMinis();
+  const {
+    data: todayCase,
+    isLoading: loadingToday,
+    isError: todayError,
+    refetch: refetchToday,
+  } = useTodayCase();
+  const {
+    data: recentCases,
+    isError: recentError,
+    refetch: refetchRecent,
+  } = useRecentCases();
+  const {
+    data: minis,
+    isError: minisError,
+    refetch: refetchMinis,
+  } = useTodayMinis();
   const { data: dailyLogin } = useDailyCalendar();
 
   const { data: freshProfile } = useQuery({
@@ -205,10 +218,25 @@ export function HomeScreen() {
       queryKey: ["investigation", todayCase?._id],
       queryFn: () => getInvestigationApi(todayCase!._id),
       enabled: !!todayCase?._id,
-      retry: false,
+      // No `retry: false` here: the shared policy already skips 4xx (a 404 just
+      // means "not started yet"), while still retrying real network failures —
+      // which is what left the Start/Continue button stuck in its loading state.
       staleTime: 0,
       refetchOnWindowFocus: true,
     });
+
+  // Home is the root of the tab's stack, so it never unmounts once it has been
+  // shown — React Query's mount-time refetch therefore only ever runs on the
+  // first launch. If those launch requests failed (cold backend, no signal), the
+  // screen kept rendering the empty result forever and only a manual pull-to-
+  // refresh fixed it. Re-running everything stale-or-failed whenever Home
+  // regains focus makes coming back from any other screen self-healing.
+  // `stale: true` means a healthy, fresh cache costs nothing here.
+  useFocusEffect(
+    React.useCallback(() => {
+      queryClient.refetchQueries({ type: "active", stale: true });
+    }, [queryClient]),
+  );
 
   const todayIsCompleted = todayInvestigation?.status === "completed";
   const todayIsInProgress = todayInvestigation?.status === "in_progress";
@@ -216,11 +244,24 @@ export function HomeScreen() {
 
   async function onRefresh() {
     setRefreshing(true);
-    await queryClient.invalidateQueries({ queryKey: ["cases"] });
-    await queryClient.invalidateQueries({ queryKey: ["profile", "me"] });
-    await queryClient.invalidateQueries({ queryKey: ["investigation"] });
-    await queryClient.invalidateQueries({ queryKey: ["history"] });
-    setRefreshing(false);
+    try {
+      // In parallel — sequential awaits made a pull-to-refresh take as long as
+      // all six round-trips back to back. `events`/`dailyLogin` were missing, so
+      // the two banners above the tabs never refreshed with the rest.
+      await Promise.all(
+        [
+          ["cases"],
+          ["profile", "me"],
+          ["investigation"],
+          ["history"],
+          ["events"],
+          ["dailyLogin"],
+        ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      );
+    } finally {
+      // Always clear the spinner — a failed refetch used to leave it spinning.
+      setRefreshing(false);
+    }
   }
 
   const username =
@@ -390,6 +431,8 @@ export function HomeScreen() {
             <View style={styles.loadingCard}>
               <ActivityIndicator color={colors.amber} />
             </View>
+          ) : todayError ? (
+            <LoadError onRetry={refetchToday} />
           ) : todayCase ? (
             <SurfaceCard
               elevation="hero"
@@ -513,7 +556,9 @@ export function HomeScreen() {
 
         {/* ── Quick Cases (mini) ── */}
         {tab === "quick" &&
-          (minis && minis.length > 0 ? (
+          (minisError && !minis ? (
+            <LoadError onRetry={refetchMinis} />
+          ) : minis && minis.length > 0 ? (
             <View style={styles.grid}>
               {minis.map((m: any) => (
                 <TouchableOpacity
@@ -552,7 +597,9 @@ export function HomeScreen() {
 
         {/* ── Previous Cases ── */}
         {tab === "previous" &&
-          (recentCases && recentCases.length > 0 ? (
+          (recentError && !recentCases ? (
+            <LoadError onRetry={refetchRecent} />
+          ) : recentCases && recentCases.length > 0 ? (
             <View style={styles.grid}>
               {recentCases.map((c: any) => {
                 const cDiff = DIFFICULTY_CONFIG[c.difficulty];
@@ -613,6 +660,29 @@ export function HomeScreen() {
           ))}
       </ScrollView>
     </View>
+  );
+}
+
+/**
+ * Shown when a Home section actually FAILED to load, instead of the "nothing
+ * here today" empty state. The two are very different to a player — an empty
+ * state says "come back tomorrow" and hides a broken connection, which is
+ * exactly how a failed launch fetch used to look.
+ */
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <SurfaceCard style={styles.errorCard}>
+      <Icon name="warning" size={32} color={colors.coral} />
+      <Text style={styles.errorText}>{t("common.genericError")}</Text>
+      <TouchableOpacity
+        style={styles.errorRetry}
+        activeOpacity={0.85}
+        onPress={onRetry}
+      >
+        <Text style={styles.errorRetryText}>{t("common.retry")}</Text>
+      </TouchableOpacity>
+    </SurfaceCard>
   );
 }
 
@@ -905,6 +975,33 @@ const styles = StyleSheet.create({
     fontFamily: typography.families.display,
     fontSize: typography.sizes.lg,
     color: colors.amber,
+  },
+
+  errorCard: {
+    marginHorizontal: spacing[5],
+    marginBottom: spacing[8],
+    padding: spacing[8],
+    alignItems: "center",
+    gap: spacing[3],
+  },
+  errorText: {
+    fontFamily: typography.families.body,
+    fontSize: typography.sizes.sm,
+    color: colors.text.secondary,
+    textAlign: "center",
+  },
+  errorRetry: {
+    borderWidth: 1,
+    borderColor: colors.border.amber,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing[5],
+    paddingVertical: spacing[2],
+  },
+  errorRetryText: {
+    fontFamily: typography.families.monoBold,
+    fontSize: typography.sizes.xs,
+    color: colors.amber,
+    letterSpacing: 1,
   },
 
   noCaseCard: {

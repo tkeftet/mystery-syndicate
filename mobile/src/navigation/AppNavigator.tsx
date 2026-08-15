@@ -1,9 +1,14 @@
 import React from "react";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { View } from "react-native";
+import {
+  createBottomTabNavigator,
+  BottomTabBar,
+} from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../components/ui/Icon";
+import { AdBanner } from "../features/ads/AdBanner";
 import { HomeScreen } from "../screens/HomeScreen";
 import { LeaderboardScreen } from "../features/leaderboard/screens/LeaderboardScreen";
 import { ProfileScreen } from "../features/profile/screens/ProfileScreen";
@@ -39,7 +44,12 @@ function HomeStack() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Home" component={HomeScreen} />
       <Stack.Screen name="CaseDetail" component={CaseDetailScreen} />
-      <Stack.Screen name="Investigation" component={InvestigationScreen} />
+      {/* Swipe-back disabled so the leave-interstitial (beforeRemove) shows cleanly. */}
+      <Stack.Screen
+        name="Investigation"
+        component={InvestigationScreen}
+        options={{ gestureEnabled: false }}
+      />
       {/* Reachable from the Home banner (tap an event → its detail) */}
       <Stack.Screen name="EventDetail" component={EventDetailScreen} />
       <Stack.Screen name="EventLeaderboard" component={EventLeaderboardScreen} />
@@ -80,7 +90,11 @@ function PlayStack() {
       <Stack.Screen name="EventDetail" component={EventDetailScreen} />
       <Stack.Screen name="EventLeaderboard" component={EventLeaderboardScreen} />
       {/* Shared play surface (event + chapter modes) */}
-      <Stack.Screen name="Investigation" component={InvestigationScreen} />
+      <Stack.Screen
+        name="Investigation"
+        component={InvestigationScreen}
+        options={{ gestureEnabled: false }}
+      />
     </Stack.Navigator>
   );
 }
@@ -90,6 +104,14 @@ export function AppNavigator() {
   const { t } = useTranslation();
   return (
     <Tab.Navigator
+      // Fixed banner ad pinned directly on top of the bottom tab bar, shown on
+      // every screen. Renders nothing when the ads module is unavailable.
+      tabBar={(props) => (
+        <View>
+          <AdBanner />
+          <BottomTabBar {...props} />
+        </View>
+      )}
       screenOptions={{
         headerShown: false,
         tabBarStyle: {

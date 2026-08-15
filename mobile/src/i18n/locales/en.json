@@ -307,6 +307,9 @@
     "privacy": "Privacy",
     "signOut": "Sign Out"
   },
+  "notifications": {
+    "channelDefault": "Case Alerts"
+  },
   "tabs": {
     "home": "Home",
     "play": "Play",

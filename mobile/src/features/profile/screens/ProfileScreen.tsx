@@ -40,6 +40,7 @@ import {
 } from "../../../constants/iconMappings";
 import { useAuthStore } from "../../auth/auth.store";
 import { getMyProfileApi, getMyHistoryApi } from "../profile.service";
+import { useContentLang, selectLocalized } from "../../../i18n/localizeContent";
 import {
   levelForXp,
   xpIntoLevel,
@@ -52,6 +53,7 @@ export function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const navigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const lang = useContentLang();
 
   const {
     data: profile,
@@ -68,6 +70,9 @@ export function ProfileScreen() {
   const { data: history } = useQuery({
     queryKey: ["history", "me"],
     queryFn: getMyHistoryApi,
+    // Case titles arrive raw ({en,fr,ar}); resolve them to the current language
+    // (otherwise rendering the object as a React child crashes the screen).
+    select: selectLocalized(lang),
     staleTime: 1000 * 60 * 2,
   });
 

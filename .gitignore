@@ -13,6 +13,14 @@ node_modules/
 # ignored — EAS Build only uploads git-tracked files, and app.json references
 # google-services.json. These client config files ship inside the app binary
 # anyway (their keys are package-restricted, not real secrets).
+#
+# The Firebase SERVICE ACCOUNT key is the opposite: a real private key that can
+# send push to every install and reach other Firebase services. It is uploaded
+# once to EAS (`eas credentials` → FCM V1) and must never be committed. Firebase
+# downloads it as "<project-id>-firebase-adminsdk-<hash>-<hash>.json".
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceaccount*.json
 
 # Build output
 dist/

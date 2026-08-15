@@ -307,6 +307,9 @@
     "privacy": "الخصوصية",
     "signOut": "تسجيل الخروج"
   },
+  "notifications": {
+    "channelDefault": "تنبيهات القضايا"
+  },
   "tabs": {
     "home": "الرئيسية",
     "play": "اللعب",

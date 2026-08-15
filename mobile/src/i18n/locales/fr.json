@@ -307,6 +307,9 @@
     "privacy": "Confidentialité",
     "signOut": "Se déconnecter"
   },
+  "notifications": {
+    "channelDefault": "Alertes d'enquête"
+  },
   "tabs": {
     "home": "Accueil",
     "play": "Jouer",

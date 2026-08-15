@@ -6,12 +6,22 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { queryClient } from "./queryClient";
 import { getCurrentLanguage } from "../i18n";
 
+// `EXPO_PUBLIC_API_URL` is inlined at build time (from mobile/.env locally, or
+// eas.json `build.<profile>.env` for EAS builds). The fallback is the PRODUCTION
+// host on purpose: it used to be a dev LAN IP, so a release built without the
+// env var would have shipped pointing at someone's laptop — broken everywhere,
+// with nothing in the UI to explain why.
 const API_URL =
-  process.env.EXPO_PUBLIC_API_URL ?? "http://10.240.159.145:4000/api/v1";
+  process.env.EXPO_PUBLIC_API_URL ??
+  "https://mystery-syndicate.onrender.com/api/v1";
 
 export const apiClient = axios.create({
   baseURL: API_URL,
-  timeout: 10_000,
+  // The API host suspends idle instances and can take 30s+ to wake, and mobile
+  // networks are slow to begin with. A 10s timeout turned every first request
+  // after an idle period into a failure, which surfaced as a permanently empty
+  // Home screen. Queries retry with backoff on top of this (see queryClient).
+  timeout: 30_000,
   headers: {
     "Content-Type": "application/json",
     // Bypass ngrok's free-tier HTML interstitial so responses stay JSON.
@@ -38,17 +48,35 @@ apiClient.interceptors.request.use(async (config) => {
  */
 let refreshPromise: Promise<string> | null = null;
 
+/**
+ * Marks a refresh failure the session can actually recover from (the server
+ * never got to answer). Thrown so the caller can tell "your token is bad, log
+ * out" apart from "the network/server hiccuped, keep the session".
+ */
+class RefreshUnavailableError extends Error {}
+
 async function refreshAccessToken(): Promise<string> {
   const refreshToken = await AsyncStorage.getItem("dc_refresh_token");
   if (!refreshToken) throw new Error("No refresh token");
 
   // Use the resolved API_URL (not the bare env var, which may be undefined) and
   // a bare axios instance so this call never loops back through this interceptor.
-  const { data } = await axios.post(
-    `${API_URL}/auth/refresh`,
-    { refreshToken },
-    { timeout: 10_000, headers: { "ngrok-skip-browser-warning": "true" } },
-  );
+  let data: any;
+  try {
+    ({ data } = await axios.post(
+      `${API_URL}/auth/refresh`,
+      { refreshToken },
+      { timeout: 30_000, headers: { "ngrok-skip-browser-warning": "true" } },
+    ));
+  } catch (err) {
+    // Only a real rejection from the server (4xx) means the refresh token is
+    // dead. A timeout / DNS failure / 5xx from a still-booting server says
+    // nothing about the token — logging out there would sign people out just
+    // for opening the app on a bad connection.
+    const status = (err as AxiosError).response?.status;
+    if (typeof status === "number" && status >= 400 && status < 500) throw err;
+    throw new RefreshUnavailableError("Refresh unreachable");
+  }
 
   const newAccessToken: string = data.data.accessToken;
   const newRefreshToken: string = data.data.refreshToken;
@@ -114,7 +142,13 @@ apiClient.interceptors.response.use(
       const newAccessToken = await refreshPromise;
       original.headers.Authorization = `Bearer ${newAccessToken}`;
       return apiClient(original);
-    } catch {
+    } catch (refreshError) {
+      // The server was unreachable, so we still don't know whether the session
+      // is valid. Keep the user signed in and just fail this request — React
+      // Query retries it, and the next attempt refreshes again.
+      if (refreshError instanceof RefreshUnavailableError) {
+        return Promise.reject(error);
+      }
       // Refresh token is missing / expired / rejected → can't recover, log out.
       await forceLogout();
       return Promise.reject(error);

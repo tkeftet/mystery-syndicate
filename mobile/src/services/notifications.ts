@@ -2,6 +2,8 @@ import { Platform } from "react-native";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { apiClient } from "./api";
+import i18n from "../i18n";
+import { colors } from "../theme";
 
 /**
  * Push notification registration for the Mystery Syndicate app.
@@ -29,9 +31,14 @@ export async function registerForPushNotificationsAsync(): Promise<
 > {
   try {
     if (Platform.OS === "android") {
+      // The channel id must stay "default" — it's what `defaultChannel` in the
+      // expo-notifications plugin points FCM at, and the backend sends no
+      // explicit channelId. `name` is different: Android shows it to the user in
+      // Settings → Notifications, where it used to read literally "default".
       await Notifications.setNotificationChannelAsync("default", {
-        name: "default",
+        name: i18n.t("notifications.channelDefault"),
         importance: Notifications.AndroidImportance.DEFAULT,
+        lightColor: colors.amber,
       });
     }
 

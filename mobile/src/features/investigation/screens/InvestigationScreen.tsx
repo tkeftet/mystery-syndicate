@@ -38,7 +38,7 @@ import {
   startChapterApi,
   submitChapterApi,
 } from "../../seasons/seasons.service";
-import { showRewardedAd } from "../../../services/ads";
+import { showRewardedAd, showInterstitialAd } from "../../../services/ads";
 import { track, AnalyticsEvent } from "../../../services/analytics";
 import {
   AppPopup,
@@ -145,6 +145,24 @@ export function InvestigationScreen({ navigation, route }: Props) {
   const [popup, setPopup] = useState<PopupState | null>(null);
   const [watchingAd, setWatchingAd] = useState(false);
   const [rewardDoubled, setRewardDoubled] = useState(false);
+
+  // Show an interstitial ad whenever the player leaves a mystery — whether they
+  // finished it (closed the result modal → navigate) or quit early (back button
+  // / gesture). `beforeRemove` catches every exit from this screen: we hold the
+  // navigation, show the ad, then let the original action through. If no ad is
+  // ready it resolves instantly so the user is never blocked.
+  const leavingWithAdRef = React.useRef(false);
+  useEffect(() => {
+    const unsub = navigation.addListener("beforeRemove", (e: any) => {
+      if (leavingWithAdRef.current) return; // second pass — allow it through
+      leavingWithAdRef.current = true;
+      e.preventDefault();
+      showInterstitialAd("mystery_end").finally(() => {
+        navigation.dispatch(e.data.action);
+      });
+    });
+    return unsub;
+  }, [navigation]);
 
   const {
     inspectedEvidenceIds,

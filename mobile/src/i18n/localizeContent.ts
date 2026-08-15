@@ -79,7 +79,21 @@ export function useContentLang(): LanguageCode {
  * A React Query `select` that deep-resolves a raw content response into the
  * current language. Pass the value from `useContentLang()` so switching
  * language re-resolves the cached data with no refetch.
+ *
+ * The selector is cached per language so it keeps a STABLE identity across
+ * renders. React Query only re-runs `select` when the function identity (or the
+ * data) changes — returning a fresh closure every render made it deep-clone
+ * every cached case, event and season on every single render of every screen
+ * that shows content, and hand back a brand-new object each time (defeating the
+ * render bail-out downstream).
  */
-export function selectLocalized<T>(lang: LanguageCode) {
-  return (data: T): T => localizeContent(data, lang);
+const selectorCache = new Map<LanguageCode, (data: unknown) => unknown>();
+
+export function selectLocalized<T>(lang: LanguageCode): (data: T) => T {
+  let selector = selectorCache.get(lang);
+  if (!selector) {
+    selector = (data: unknown) => localizeContent(data, lang);
+    selectorCache.set(lang, selector);
+  }
+  return selector as (data: T) => T;
 }
