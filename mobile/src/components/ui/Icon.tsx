@@ -2,6 +2,7 @@ import React from "react";
 import { I18nManager, StyleSheet } from "react-native";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { colors } from "../../theme";
+import { getCurrentLanguage, isRTLLanguage } from "../../i18n";
 
 /**
  * Centralized UI icon component. Maps internal semantic names to vector icons
@@ -80,6 +81,28 @@ const flipStyle = StyleSheet.create({
   mirror: { transform: [{ scaleX: -1 }] },
 });
 
+/**
+ * Whether the UI is currently right-to-left.
+ *
+ * `I18nManager.isRTL` alone is NOT reliable: verified on an Arabic build where
+ * the native layout had fully mirrored (rows reversed, tab order flipped, text
+ * right-aligned) while `I18nManager.isRTL` still read `false` in JS — so every
+ * back/forward chevron kept pointing the LTR way against a mirrored screen.
+ * The `scaleX: -1` flip itself was proven correct; only this gate was wrong.
+ *
+ * The selected language is the authoritative signal — it is what drove the
+ * `forceRTL` call in the first place — so consult it too and treat either as
+ * RTL. Read at render time so a language switch is picked up on next paint.
+ */
+function isRtlActive(): boolean {
+  if (I18nManager.isRTL) return true;
+  try {
+    return isRTLLanguage(getCurrentLanguage());
+  } catch {
+    return false;
+  }
+}
+
 interface Props {
   name: IconName;
   size?: number;
@@ -90,7 +113,7 @@ interface Props {
 export function Icon({ name, size = 20, color = colors.text.primary, style }: Props) {
   const entry = ICONS[name];
   const mergedStyle =
-    I18nManager.isRTL && AUTO_FLIP.has(name)
+    isRtlActive() && AUTO_FLIP.has(name)
       ? [flipStyle.mirror, style]
       : style;
   if (entry.lib === "material") {
