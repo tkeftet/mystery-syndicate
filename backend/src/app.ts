@@ -29,6 +29,19 @@ import { appVersionRouter } from "./modules/appVersion";
 export function createApp() {
   const app = express();
 
+  /**
+   * Production runs behind a reverse proxy (nginx on the VPS, the platform
+   * router on Render), so the socket address is always the proxy's — 127.0.0.1.
+   * Without this, `req.ip` is that loopback address for EVERY request and the
+   * rate limiter's IP fallback becomes one global bucket shared by all
+   * signed-out traffic: every login and register on the planet, together.
+   *
+   * `1` = trust exactly one proxy hop, so `X-Forwarded-For` is read but a
+   * client cannot spoof its own address by sending that header (which is what
+   * `true` would allow).
+   */
+  app.set("trust proxy", Number(process.env.TRUST_PROXY ?? 1));
+
   app.use(helmet());
   app.use(
     cors({
