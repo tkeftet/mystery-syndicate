@@ -21,6 +21,8 @@
     "content:import": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node-dev --transpile-only src/scripts/content-import.ts",
     "content:translate": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node-dev --transpile-only src/scripts/content-translate.ts",
     "content:launch": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node-dev --transpile-only src/scripts/seed-launch-content.ts",
+    "content:extend": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node --transpile-only src/scripts/seed-extend-content.ts",
+    "pass:extend": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node --transpile-only src/scripts/seed-extend-pass.ts",
     "smoke": "set NODE_OPTIONS=--openssl-legacy-provider && ts-node-dev --transpile-only src/scripts/smoke.ts"
   },
   "dependencies": {

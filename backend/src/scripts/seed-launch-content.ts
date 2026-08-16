@@ -1498,5 +1498,10 @@ if (require.main === module) {
   });
 }
 
-// Exported for sanity tests (building docs needs no DB connection).
+// Exported for sanity tests (building docs needs no DB connection) and reused by
+// `seed-extend-content.ts`, which appends a new block of calendar WITHOUT the
+// destructive reset above — so the same trilingual pools and reward configs
+// drive both scripts and can never drift apart.
 export { buildDaily, buildMini, buildMega, buildChapter, DAILY_PACKS, MINI_PACKS, MEGA_PACKS, ARC_1, ARC_2, TOTAL_DAYS };
+export { EVENT_REWARDS, SEASON_REWARDS, WEEK_WORD, tl, make, ymd, DIFF };
+export type { L, Difficulty, Arc };

@@ -97,7 +97,13 @@ async function run() {
   await mongoose.disconnect();
 }
 
-run().catch((err) => {
-  logger.error("Season pass seed failed:", err);
-  process.exit(1);
-});
+// Guarded so `seed-extend-pass.ts` can import the reward builder without this
+// script's one-shot seed running as an import side effect.
+if (require.main === module) {
+  run().catch((err) => {
+    logger.error("Season pass seed failed:", err);
+    process.exit(1);
+  });
+}
+
+export { buildRewards, TOTAL_LEVELS };
