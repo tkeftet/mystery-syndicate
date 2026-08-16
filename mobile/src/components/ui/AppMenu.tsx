@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { colors, typography, spacing, radii } from "../../theme";
 import { Icon } from "./Icon";
-import { LanguagePicker } from "./LanguagePicker";
+import { LanguagePicker, RestartNotice } from "./LanguagePicker";
 import { useAuthStore } from "../../features/auth/auth.store";
 
 // Customize lives on the Profile screen; Daily Reward has a Home banner —
@@ -37,6 +37,7 @@ export function AppMenu() {
   const { t } = useTranslation();
   const { clearAuth } = useAuthStore();
   const [open, setOpen] = useState(false);
+  const [restartNotice, setRestartNotice] = useState(false);
 
   const go = (route: string) => {
     setOpen(false);
@@ -80,6 +81,12 @@ export function AppMenu() {
               variant="labeled"
               style={styles.langBlock}
               onChanged={() => setOpen(false)}
+              // Close the menu, then show the notice from OUTSIDE this Modal —
+              // rendering it inside would unmount it along with the menu.
+              onRestartRequired={() => {
+                setOpen(false);
+                setRestartNotice(true);
+              }}
             />
 
             <View style={styles.divider} />
@@ -100,6 +107,12 @@ export function AppMenu() {
           </View>
         </Pressable>
       </Modal>
+
+      {/* Sibling of the menu Modal, so it survives the menu closing. */}
+      <RestartNotice
+        visible={restartNotice}
+        onClose={() => setRestartNotice(false)}
+      />
     </>
   );
 }
