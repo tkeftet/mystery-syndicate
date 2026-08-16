@@ -14,16 +14,16 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://mystery-syndicate.onrender.com/api/v1",
-        "EXPO_PUBLIC_SOCKET_URL": "https://mystery-syndicate.onrender.com",
+        "EXPO_PUBLIC_API_URL": "https://mysterysyndicate.doomedgamesstudio.com/api/v1",
+        "EXPO_PUBLIC_SOCKET_URL": "https://mysterysyndicate.doomedgamesstudio.com",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://mystery-syndicate.onrender.com/api/v1",
-        "EXPO_PUBLIC_SOCKET_URL": "https://mystery-syndicate.onrender.com",
+        "EXPO_PUBLIC_API_URL": "https://mysterysyndicate.doomedgamesstudio.com/api/v1",
+        "EXPO_PUBLIC_SOCKET_URL": "https://mysterysyndicate.doomedgamesstudio.com",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     }

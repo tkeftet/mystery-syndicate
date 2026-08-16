@@ -42,9 +42,41 @@ export function createApp() {
   app.use(
     rateLimit({
       windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
-      max: Number(process.env.RATE_LIMIT_MAX) || 100,
+      // Per USER, so this is a per-player budget, not a shared one. Home alone
+      // fires ~7 queries per load; 600/15min leaves generous headroom for real
+      // play while still stopping a runaway script.
+      max: Number(process.env.RATE_LIMIT_MAX) || 600,
       standardHeaders: true,
       legacyHeaders: false,
+      /**
+       * Key by the authenticated user, falling back to IP.
+       *
+       * IP-keying is actively harmful for a mobile app: carriers put thousands
+       * of subscribers behind a single CGNAT address, so one bucket is shared by
+       * a whole region — a few active players would 429 everyone else on that
+       * carrier, and the app would surface it as a generic error.
+       *
+       * This middleware runs before `authenticate`, so `req.user` isn't set yet.
+       * We read `sub` out of the JWT payload WITHOUT verifying it: the signature
+       * is checked later by the real auth middleware, and a forged token buys an
+       * attacker nothing here except a different rate-limit bucket (which they
+       * could get from a new IP anyway). Anything unparseable falls back to IP.
+       */
+      keyGenerator: (req) => {
+        const auth = req.headers.authorization;
+        if (auth?.startsWith("Bearer ")) {
+          try {
+            const payload = auth.split(".")[1];
+            const sub = JSON.parse(
+              Buffer.from(payload, "base64url").toString("utf8"),
+            )?.sub;
+            if (typeof sub === "string" && sub) return `u:${sub}`;
+          } catch {
+            /* malformed token → fall through to IP */
+          }
+        }
+        return `ip:${req.ip ?? "unknown"}`;
+      },
     }),
   );
 

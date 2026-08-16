@@ -13,7 +13,7 @@ import { getCurrentLanguage } from "../i18n";
 // with nothing in the UI to explain why.
 const API_URL =
   process.env.EXPO_PUBLIC_API_URL ??
-  "https://mystery-syndicate.onrender.com/api/v1";
+  "https://mysterysyndicate.doomedgamesstudio.com/api/v1";
 
 export const apiClient = axios.create({
   baseURL: API_URL,

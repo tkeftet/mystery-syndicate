@@ -1,3 +1,10 @@
+// `Document` must be imported explicitly even though it's only used in a type
+// position below. Without it the build passes locally by accident — yarn
+// workspaces hoists the mobile app's @types to the repo root, and TypeScript
+// auto-includes them, so a global DOM `Document` happens to satisfy it. A
+// standalone backend install (the server, the Dockerfile) has no such types and
+// fails with "TS2304: Cannot find name 'Document'".
+import type { Document } from "mongoose";
 import type { ICase } from "./case.model";
 
 const today = new Date();
