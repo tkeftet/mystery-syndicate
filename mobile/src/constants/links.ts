@@ -7,3 +7,6 @@ export const PRIVACY_POLICY_URL =
   "https://tkeftet.github.io/mystery_syndicate/privacy-policy.html";
 export const TERMS_URL =
   "https://tkeftet.github.io/mystery_syndicate/terms-of-service.html";
+
+/** Where testers and players send feedback (also the Play listing contact). */
+export const SUPPORT_EMAIL = "bakhti.oussamaa@gmail.com";

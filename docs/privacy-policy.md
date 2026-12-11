@@ -4,111 +4,79 @@ title: Privacy Policy — Mystery Syndicate
 
 # Privacy Policy — Mystery Syndicate
 
-**Last updated: June 22, 2026**
+**Last updated: December 11, 2026**
 
-This Privacy Policy explains how Mystery Syndicate ("we", "us", "the app") collects,
-uses, and shares information when you use our mobile game. By using Mystery
-Syndicate, you agree to this policy.
+This Privacy Policy explains what information Mystery Syndicate ("we", "us", "the
+app") handles when you play. The short version: **there is no account, no sign-in
+and no game server.** Your progress lives only on your phone.
 
-> **Contact:** [bakhti.oussamaa@gmail.com]
-> Replace this with the email you want users and the app stores to contact you at.
+> **Contact:** bakhti.oussamaa@gmail.com
 
-## 1. Information We Collect
+## 1. Information stored on your device
 
-**Account information.** When you create an account we store a username and,
-optionally, an email address and a securely hashed password. You may also play
-as a guest, in which case we create an anonymous account identifier without an
-email.
+The app saves your game on your own device: the detective name you type, your
+level, XP, coins, hints, streak, solved cases, story progress, achievements,
+cosmetic items, language and reminder setting. **This data never leaves your
+device and we cannot see it.** The detective name is never shown to anyone else.
 
-**Gameplay and profile data.** We store your in-game progress and activity,
-including level, XP, coins, hints, streaks, solved cases, achievements,
-collection/cosmetic items, season progress, daily-login history, friends,
-detective-agency membership, leaderboard standing, and profile likes/views.
+You can erase it at any time with **Profile → Reset progress**, by clearing the
+app's storage in your phone settings, or by uninstalling the app.
 
-**Device and technical data.** To deliver core features we process technical
-information such as device type, operating system, app version, language, a
-session identifier, and IP address (used transiently for network requests and
-abuse prevention).
+## 2. Information collected by third-party services
 
-**Push notification token.** If you enable notifications, we store a push token
-(provided by Expo/Google/Apple) so we can send you gameplay reminders.
+The app uses two third-party services that collect some data directly:
 
-**Advertising data.** We show opt-in rewarded video ads through Google AdMob.
-Depending on your consent choices, AdMob may access your device advertising
-identifier and related data to serve and measure ads. See Section 4.
+**Advertising (Google AdMob).** We show a banner above the navigation bar, a
+full-screen ad after you finish a case, and optional rewarded videos you choose to
+watch for a bonus. To serve and measure ads, the Google Mobile Ads SDK may collect
+your device's advertising ID, IP address (from which an approximate location can
+be derived), device and app information, and ad interactions, subject to your
+consent choices (see Section 3).
 
-**Crash and diagnostic data.** We use Sentry to capture crashes and errors,
-which may include device information, OS version, a stack trace, and your account
-identifier, to help us fix bugs.
+**Crash reporting (Sentry).** If the app crashes or hits an error, Sentry receives
+a technical report: the error and stack trace, app version, device model,
+operating-system version and language. It contains no name or account identifier
+(there is no account).
 
-**Analytics data.** We collect anonymous, event-level analytics (e.g., case
-started/completed, daily-login claimed, ad viewed) to understand how the game is
-used and to improve it.
+**Reminders** are scheduled locally on your device by the operating system. No
+push token is collected and nothing is sent to us.
 
-We do **not** knowingly collect precise location, contacts, photos, or any
-special-category personal data.
+We do **not** collect your contacts, photos, precise location, or any
+special-category personal data, and we do not sell personal data.
 
-## 2. How We Use Information
+## 3. Advertising & your consent choices
 
-We use the information above to: operate and maintain your account and progress;
-provide gameplay, social, and reward features; send notifications you opt into;
-display ads; prevent cheating, fraud, and abuse; diagnose crashes and improve
-performance; and comply with legal obligations.
-
-## 3. How We Share Information
-
-We do not sell your personal data. We share information only with service
-providers that help us run the app, namely:
-
-- **Google AdMob / Google** — advertising and consent management (UMP).
-- **Sentry** — crash and error monitoring.
-- **Expo / Google (FCM) / Apple (APNs)** — push-notification delivery.
-- **MongoDB Atlas** — database hosting for your account and game data.
-
-These providers process data on our behalf under their own terms and privacy
-policies. We may also disclose information if required by law.
-
-## 4. Advertising & Your Consent Choices
-
-We use Google AdMob for rewarded ads. For users in the European Economic Area,
-the United Kingdom, and Switzerland, we present a Google-certified consent
-message (Google UMP) before serving personalized ads. If you do not consent, you
-will receive non-personalized ads instead. You can change your choice at any time
-in **Profile → Privacy → Manage ad privacy** inside the app.
+For users in the European Economic Area, the United Kingdom and Switzerland, we
+show a Google-certified consent message (Google UMP) before serving personalized
+ads. If you do not consent, you receive non-personalized ads instead. You can
+change your choice at any time in **Profile → Ad privacy choices**. You can also
+reset or delete your advertising ID in your device settings.
 
 Learn how Google uses data: https://policies.google.com/technologies/partner-sites
 
-## 5. Data Retention
+## 4. Data retention
 
-We keep your account and game data for as long as your account exists. Crash and
-analytics data are retained for a limited period per our providers' policies.
+Game data stays on your device until you reset it or uninstall the app. Crash
+reports and advertising data are kept by Sentry and Google according to their own
+retention policies.
 
-## 6. Your Rights
+## 5. Your rights
 
-Depending on where you live (e.g., under GDPR or U.S. state privacy laws) you may
-have the right to access, correct, or delete your personal data, and to withdraw
-consent. You can **delete your account and associated data from within the app**,
-or contact us at [bakhti.oussamaa@gmail.com] and we will respond within a reasonable
-time.
+Because your game data never leaves your device, you control it fully and can
+delete it at any time as described in Section 1. For questions about data
+handled by our providers, contact us at bakhti.oussamaa@gmail.com.
 
-## 7. Children's Privacy
+## 6. Children's privacy
 
-Mystery Syndicate is not directed to children under 13 (or under the minimum age of
+Mystery Syndicate is not directed to children under 13 (or the minimum age of
 digital consent in your country). We do not knowingly collect personal data from
-children. If you believe a child has provided us data, contact us and we will
-delete it.
+children.
 
-## 8. Security
+## 7. Changes to this policy
 
-We protect your data with industry-standard measures, including hashed passwords,
-encrypted connections (TLS), and access controls. No method of transmission or
-storage is 100% secure.
+We may update this Privacy Policy. We will change the "Last updated" date above
+when we do.
 
-## 9. Changes to This Policy
+## 8. Contact
 
-We may update this Privacy Policy from time to time. We will update the "Last
-updated" date above and, where appropriate, notify you in the app.
-
-## 10. Contact
-
-Questions about this policy: **[bakhti.oussamaa@gmail.com]**
+Questions about this policy: **bakhti.oussamaa@gmail.com**

@@ -4,72 +4,59 @@ title: Terms of Service — Mystery Syndicate
 
 # Terms of Service — Mystery Syndicate
 
-**Last updated: June 22, 2026**
+**Last updated: December 11, 2026**
 
 These Terms govern your use of the Mystery Syndicate mobile game ("the app"). By
 downloading or using the app, you agree to these Terms.
 
-> **Contact:** [bakhti.oussamaa@gmail.com]
+> **Contact:** bakhti.oussamaa@gmail.com
 
 ## 1. Eligibility
 
 You must be at least 13 years old (or the minimum age of digital consent in your
 country) to use the app.
 
-## 2. Your Account
+## 2. Your progress
 
-You are responsible for activity under your account and for keeping your
-credentials secure. You may play as a guest; guest progress may be lost if you
-uninstall the app or clear its data without linking an account.
+The app has no accounts. Your progress is saved only on your device. It is lost if
+you uninstall the app, clear its storage or use "Reset progress", and it cannot be
+recovered or moved to another device by us.
 
-## 3. Virtual Items & Rewards
+## 3. Virtual items & rewards
 
-The app includes virtual currency (coins), hints, cosmetics, and other in-game
-rewards. These have **no real-world monetary value**, cannot be redeemed for cash,
-and are licensed to you for use within the app only. We may modify, balance, or
-discontinue virtual items at any time.
+The app includes virtual coins, hints, cosmetics and other in-game rewards. These
+have **no real-world monetary value**, cannot be bought or redeemed for cash, and
+are licensed to you for use within the app only. We may rebalance or change them in
+future versions.
 
 ## 4. Ads
 
-The app shows optional, opt-in rewarded ads. Watching an ad to earn a reward is
+The app shows a banner above the navigation bar, a full-screen ad after you finish
+a case, and optional rewarded videos. Watching a rewarded video is always
 voluntary. Ad availability and rewards may change.
 
-## 5. Acceptable Use
+## 5. Acceptable use
 
-You agree not to cheat, exploit bugs, use unauthorized third-party tools,
-reverse-engineer the app, disrupt the service, harass other players, or attempt
-to gain unauthorized access to accounts or systems. We may suspend or terminate
-accounts that violate these Terms.
+You agree not to reverse-engineer, modify or redistribute the app, or interfere
+with its ads.
 
-## 6. User Conduct & Social Features
+## 6. Intellectual property
 
-The app includes social features (friends, agencies, profiles). You are
-responsible for your interactions. Choose a username that is not offensive or
-infringing; we may reclaim or change usernames that violate these Terms.
+The app, its cases, artwork and trademarks are owned by us or our licensors. We
+grant you a limited, non-exclusive, non-transferable license to use the app for
+personal, non-commercial play.
 
-## 7. Intellectual Property
-
-The app, its content, cases, artwork, and trademarks are owned by us or our
-licensors and are protected by law. We grant you a limited, non-exclusive,
-non-transferable license to use the app for personal, non-commercial play.
-
-## 8. Termination
-
-You may stop using the app and delete your account at any time from within the
-app. We may suspend or terminate your access for violations of these Terms or to
-comply with the law.
-
-## 9. Disclaimers & Limitation of Liability
+## 7. Disclaimers & limitation of liability
 
 The app is provided "as is" without warranties of any kind. To the maximum extent
-permitted by law, we are not liable for indirect, incidental, or consequential
-damages, or for loss of data or virtual items arising from your use of the app.
+permitted by law, we are not liable for indirect, incidental or consequential
+damages, or for loss of progress or virtual items.
 
-## 10. Changes
+## 8. Changes
 
-We may update these Terms. Continued use after changes take effect constitutes
-acceptance. We will update the "Last updated" date above.
+We may update these Terms. Continued use after changes take effect means you
+accept them. We will update the "Last updated" date above.
 
-## 11. Contact
+## 9. Contact
 
-Questions about these Terms: **[bakhti.oussamaa@gmail.com]**
+Questions about these Terms: **bakhti.oussamaa@gmail.com**

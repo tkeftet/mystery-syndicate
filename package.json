@@ -2,15 +2,11 @@
   "name": "mystery-syndicate",
   "private": true,
   "workspaces": [
-    "mobile",
-    "backend",
-    "shared"
+    "mobile"
   ],
   "scripts": {
     "mobile": "yarn workspace @mystery-syndicate/mobile start",
-    "backend": "yarn workspace @mystery-syndicate/backend dev",
-    "lint": "yarn workspaces run lint",
-    "type-check": "yarn workspaces run type-check"
+    "type-check": "yarn workspace @mystery-syndicate/mobile type-check"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^7.0.0",

@@ -62,8 +62,22 @@ export const ICONS = {
   bomb: { lib: "material", icon: "bomb" },
   masks: { lib: "material", icon: "drama-masks" },
   menu: { lib: "ion", icon: "menu" },
-  logout: { lib: "ion", icon: "log-out-outline" },
   globe: { lib: "ion", icon: "globe-outline" },
+  // game / settings
+  book: { lib: "ion", icon: "book" },
+  link: { lib: "ion", icon: "git-compare" },
+  document: { lib: "ion", icon: "document-text" },
+  fingerprint: { lib: "material", icon: "fingerprint" },
+  phone: { lib: "ion", icon: "phone-portrait" },
+  quote: { lib: "material", icon: "format-quote-open" },
+  video: { lib: "ion", icon: "videocam" },
+  edit: { lib: "ion", icon: "create-outline" },
+  bell: { lib: "ion", icon: "notifications" },
+  shield: { lib: "ion", icon: "shield-checkmark" },
+  trash: { lib: "ion", icon: "trash-outline" },
+  help: { lib: "ion", icon: "help-circle" },
+  open: { lib: "ion", icon: "open-outline" },
+  starOutline: { lib: "ion", icon: "star-outline" },
 } satisfies Record<string, IconEntry>;
 
 export type IconName = keyof typeof ICONS;

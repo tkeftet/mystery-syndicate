@@ -64,6 +64,8 @@ export function AppPopup({
   const resolvedButtons: PopupButton[] = buttons?.length
     ? buttons
     : [{ label: i18n.t("common.ok"), variant: "primary", onPress: onClose }];
+  // Three or more buttons stack vertically instead of sharing a row.
+  const stacked = resolvedButtons.length > 2;
 
   return (
     <Modal
@@ -85,12 +87,7 @@ export function AppPopup({
 
           {children}
 
-          <View
-            style={[
-              styles.buttonRow,
-              resolvedButtons.length > 2 && styles.buttonColumn,
-            ]}
-          >
+          <View style={[styles.buttonRow, stacked && styles.buttonColumn]}>
             {resolvedButtons.map((btn, i) => {
               const isPrimary = (btn.variant ?? "primary") === "primary";
               const isDanger = btn.variant === "danger";
@@ -99,6 +96,7 @@ export function AppPopup({
                   key={`${btn.label}-${i}`}
                   style={[
                     styles.button,
+                    stacked && styles.buttonStacked,
                     isPrimary && { backgroundColor: cfg.color },
                     isDanger && styles.buttonDanger,
                     btn.variant === "secondary" && styles.buttonSecondary,
@@ -195,6 +193,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     minHeight: 48,
+  },
+  // `flex: 1` is what makes buttons share the ROW evenly; in the stacked layout
+  // it makes them share the column's HEIGHT instead, and once there are five or
+  // more the card sizes itself for four and the rest render below its border.
+  // Stacked buttons size to their content and take the full width.
+  buttonStacked: {
+    flex: 0,
+    width: "100%",
   },
   buttonDanger: {
     backgroundColor: colors.coral,

@@ -11,26 +11,16 @@ import { track, AnalyticsEvent } from "./analytics";
 const isExpoGo =
   Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
-/** Best-effort placement label parsed from customData ({type:"..."}). */
-function adPlacement(customData?: string): string {
-  if (!customData) return "unknown";
-  try {
-    return JSON.parse(customData)?.type ?? "unknown";
-  } catch {
-    return "unknown";
-  }
-}
-
 /**
- * Rewarded-ad helper (Google AdMob via react-native-google-mobile-ads).
+ * AdMob via react-native-google-mobile-ads: an anchored banner, an occasional
+ * interstitial between cases, and opt-in rewarded videos (free hint / double
+ * rewards). The game is fully offline with no accounts, so a rewarded video's
+ * reward is granted on the device when the SDK reports EARNED_REWARD — there is
+ * no server to verify against, and nothing of real value is at stake.
  *
- * Only opt-in rewarded ads are used — no banners/interstitials. Requires a
- * development/production build that includes the native module; in Expo Go or a
- * build made before this package was added, the helpers no-op (resolve false)
- * instead of crashing, thanks to the lazy require below.
- *
- * Uses Google TEST ad units in dev. For production, set the real AdMob rewarded
- * ad unit IDs in REWARDED_AD_UNIT_ID and the app IDs in app.json.
+ * Requires a development/production build that includes the native module; in
+ * Expo Go the helpers no-op (resolve false) instead of crashing, thanks to the
+ * lazy require below. __DEV__ builds always use Google's test ad units.
  */
 
 declare const __DEV__: boolean;
@@ -97,11 +87,23 @@ export async function initializeAds(): Promise<void> {
   try {
     // 1) Gather GDPR consent BEFORE initializing the SDK.
     await gatherConsent(ads);
-    // 2) Initialize the Mobile Ads SDK (serves personalized or non-personalized
+    // 2) State the audience to the SDK, matching the "13+ only" target audience
+    //    declared in the Play Console. Both `tagFor*` flags are explicitly false
+    //    rather than left unset: the app is not child-directed and does not
+    //    treat its users as under the age of consent, and Google's Families
+    //    policy checks that the store declaration and the SDK agree. `T` caps
+    //    the content served at Teen, so no mature creative can land in a game
+    //    rated for teenagers.
+    await ads.default().setRequestConfiguration({
+      maxAdContentRating: ads.MaxAdContentRating?.T ?? "T",
+      tagForChildDirectedTreatment: false,
+      tagForUnderAgeOfConsent: false,
+    });
+    // 3) Initialize the Mobile Ads SDK (serves personalized or non-personalized
     //    ads per the consent the user gave).
     await ads.default().initialize();
     initialized = true;
-    // 3) Warm up the first interstitial so it can show instantly at a break.
+    // 4) Warm up the first interstitial so it can show instantly at a break.
     preloadInterstitial();
   } catch (err) {
     console.warn("Ads init failed:", err);
@@ -123,26 +125,12 @@ export async function showAdPrivacyOptions(): Promise<void> {
   }
 }
 
-export interface RewardedAdOptions {
-  /** App user id, forwarded to the AdMob SSV callback as `user_id`. */
-  userId?: string;
-  /** Arbitrary string (we send JSON), forwarded to SSV as `custom_data`. */
-  customData?: string;
-}
-
 /**
  * Loads and shows a rewarded ad. Resolves `true` only if the user watched it
- * through and earned the reward, `false` otherwise (closed early, error, or no
- * native module).
- *
- * The actual in-game reward is NOT granted here — it is granted server-side when
- * AdMob calls our SSV endpoint (verified). `userId`/`customData` are attached so
- * the backend knows who to reward and for what. The caller should, on `true`,
- * reconcile state from the server (the reward arrives asynchronously).
+ * through and earned the reward, `false` otherwise (closed early, no fill,
+ * error, or no native module). The caller grants the reward on `true`.
  */
-export function showRewardedAd(
-  options: RewardedAdOptions = {},
-): Promise<boolean> {
+export function showRewardedAd(placement: string): Promise<boolean> {
   const ads = loadAdsModule();
   if (!ads) {
     console.warn(
@@ -156,18 +144,12 @@ export function showRewardedAd(
     ? TestIds.REWARDED
     : REWARDED_AD_UNIT_ID ?? TestIds.REWARDED;
 
-  const placement = adPlacement(options.customData);
   track(AnalyticsEvent.AD_REQUESTED, { placement });
 
   return new Promise((resolve) => {
-    const rewarded = RewardedAd.createForAdRequest(unitId, {
-      // Personalization is governed by the UMP consent gathered at init — the
-      // SDK auto-serves non-personalized ads when the user hasn't consented.
-      serverSideVerificationOptions: {
-        userId: options.userId,
-        customData: options.customData,
-      },
-    });
+    // Personalization is governed by the UMP consent gathered at init — the
+    // SDK auto-serves non-personalized ads when the user hasn't consented.
+    const rewarded = RewardedAd.createForAdRequest(unitId);
 
     let earned = false;
     const subs: Array<() => void> = [];

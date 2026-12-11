@@ -12,54 +12,82 @@ ASO alternative (uses a keyword): `Mystery Syndicate: Detective` (28 chars)
 
 ## Short description [max 80]
 ```
-A new detective case every day. Inspect clues, grill suspects, name the culprit
+A new mystery every day. Catch the liar, crack the case. No sign-up, offline.
 ```
-(79 characters)
+(77 characters)
 
 ## Full description [max 4000]
 ```
-Step into Mystery Syndicate — a new detective mystery every single day.
+Every day, a new crime. Every suspect has a story. One of them is lying.
 
-A murder in a locked study. A vanished heirloom. A saboteur inside the company. Every day brings a fresh case, and only a sharp mind can crack it. Investigate the evidence, question the suspects, read witness statements, follow the timeline — then make your accusation. Get it right and climb the ranks from Rookie to Legend detective.
+Mystery Syndicate is a daily detective puzzle. Read the suspects' statements, study the evidence, and catch the lie: tap a statement that doesn't add up, then present the clue that proves it false. Each lie you expose shakes loose new testimony and new evidence — until the real culprit has nowhere left to hide.
 
-WHY YOU'LL GET HOOKED
+HOW IT PLAYS
 
-• A NEW CASE EVERY DAY — Fresh whodunit mysteries with real clues, red herrings, and a solvable solution. No two days the same.
-• TRUE DETECTIVE WORK — Inspect physical evidence, interrogate suspects, weigh witness reliability, and reconstruct the timeline. The answer is always in the details.
-• BEAT THE RED HERRINGS — Every case hides decoys designed to fool you. See through them for a Perfect Investigation.
-• KEEP YOUR STREAK — Solve daily to build streaks, earn XP, level up, and unlock rewards.
-• QUICK CASES — Only have two minutes? Crack a bite-sized mini mystery on the go.
+• CATCH THE LIE — Tap a suspicious statement, present the evidence that contradicts it. Get it right and the suspect has to change their story.
+• NOT EVERY LIAR IS A KILLER — Some suspects lie to hide an embarrassing secret. Expose them, clear them, and follow the new leads.
+• NAME WHO AND HOW — One accusation per case. Pick the culprit and the method. Earn up to three stars.
+• A NEW CASE EVERY DAY — Easy on Monday, hardest on the weekend. Everyone gets the same case on the same day.
+• MISSED A DAY? — The last two weeks of cases stay open in the archive.
 
-GO DEEPER
+KEEP COMING BACK
 
-• STORY ARCS — Play through multi-chapter seasons with cliffhangers that keep you coming back.
-• WEEKLY MEGA CASES — Bigger, timed events with global leaderboards. Pick the suspect, the motive, AND the weapon.
-• SEASON PASS & CHALLENGES — Progress a reward track and complete daily, weekly, and monthly objectives.
-• ACHIEVEMENTS & COLLECTIONS — Earn prestige, unlock cosmetics, and show off your detective profile.
+• STREAKS — Solve today's case to grow your streak and earn bonus hints and coins.
+• STORY MODE — Two multi-chapter story arcs, one new chapter a day, ending on cliffhangers.
+• LEVELS & ACHIEVEMENTS — Earn XP, level up, and unlock 17 achievements.
+• SHOP — Spend the coins you earn on hints, avatars and detective titles.
 
-COMPETE & CONNECT
+NO ACCOUNT, NO SIGN-UP, WORKS OFFLINE
 
-• LEADERBOARDS — Daily, weekly, and all-time rankings. Become the Detective of the Week.
-• DETECTIVE AGENCIES — Join or found a guild, climb the agency leaderboards together.
-• FRIENDS — Add fellow sleuths, compare profiles, and see who's online.
+Open the app and play. Your progress is saved on your phone. Available in English, French and Arabic.
 
-Whether you love whodunit puzzles, crime investigation, brain teasers, or a good murder mystery, Mystery Syndicate turns your daily coffee break into a case file. Sharpen your deduction, trust the evidence, and catch the culprit.
+The case is open, Detective. Who is lying?
 
-The case is open, Detective. Can you solve it?
-
-— Free to play. Optional rewarded ads. No pressure, just great mysteries.
+— Free to play, supported by ads. Optional rewarded videos give a free hint or double rewards. No purchases.
 ```
 
 ---
 
 ## Categorization & details
-- **Category:** Games → Puzzle (alt: Word/Trivia). 
-- **Tags/keywords (ASO to weave in listing):** detective, mystery, crime, investigation, whodunit, puzzle, case, sleuth, clue, murder mystery, deduction, brain teaser, story.
-- **Contains ads:** YES (AdMob rewarded).
-- **In-app purchases:** none yet (cosmetics are coin-based).
-- **Content rating:** complete the IARC questionnaire → likely Teen (mild crime themes, no gore).
-- **Target audience:** 13+.
+- **Category:** Games → Puzzle.
+- **Tags/keywords (ASO to weave in listing):** detective, mystery, crime, investigation, whodunit, puzzle, case, sleuth, clue, murder mystery, deduction, logic, liar.
+- **Contains ads:** YES — AdMob **banner, interstitial, and rewarded**.
+- **In-app purchases:** none (cosmetics are coin-based, coins are not sold).
+- **Content rating:** complete the IARC questionnaire declaring the crime and
+  murder themes (text only, no depicted violence) → Teen. Do **not** answer it as
+  general audiences.
 - **Privacy Policy URL:** https://tkeftet.github.io/mystery_syndicate/privacy-policy.html
+  (republish it from `docs/privacy-policy.md` — the old page still describes accounts and a server).
+
+---
+
+## App content declarations (Play Console → Policy → App content)
+
+These are checked at review and are where a repeat rejection usually comes from.
+Version 2.0.0 is fully offline: no account, no backend, no user-generated content.
+
+- **Target audience:** **13+ only.** Ticking any under-13 age band puts the app
+  under the Families policy, which AdMob is not certified for. The ad SDK matches
+  (`maxAdContentRating: T`, `tagForChildDirectedTreatment: false`).
+- **Ads:** "Yes, my app contains ads".
+- **Advertising ID:** declare that the app uses it (purpose: advertising/marketing,
+  analytics). The AdMob SDK adds `com.google.android.gms.permission.AD_ID`.
+- **Data safety** — the game itself sends nothing anywhere; everything collected
+  comes from the AdMob and Sentry SDKs:
+  - *Location → Approximate location* (from IP, AdMob) — collected, shared, purpose Advertising.
+  - *App activity → App interactions* (AdMob) — collected, shared, Advertising / Analytics.
+  - *App info and performance → Crash logs, Diagnostics* (Sentry, AdMob) — collected, App functionality / Analytics.
+  - *Device or other IDs* (advertising ID, AdMob) — collected, shared, Advertising / Fraud prevention.
+  - Not collected: name, email, user IDs, contacts, photos, messages, financial info.
+  - "Is all data encrypted in transit?" **Yes**. "Can users request deletion?" —
+    there is no account; game data is on-device and removable via Reset progress / uninstall.
+  - "Is collection required or optional?" AdMob: required (ads fund the app); personalised ads are consent-gated (UMP).
+- **Account creation:** "My app does not allow users to create an account" — so
+  **no account deletion URL** is needed. Remove the old one if the form still has it.
+- **App access:** "All functionality is available without special access" (no login).
+- **User-generated content:** **No.** The detective name is stored on the device
+  and never shown to other players; there are no leaderboards, friends or agencies.
+- **News app / Health / Financial / Government:** No.
 
 ---
 
@@ -79,15 +107,13 @@ Create in Canva/Figma (free). Suggested layout:
 - Right: a moody detective motif (magnifying glass, case file, silhouette).
 - Keep text away from the far edges (Play may crop).
 
-### Screenshots to capture (aim for 5–6, in this order)
-1. **Home** — today's case card + streak/XP.
-2. **Investigation — Evidence tab** (shows the clue cards + progress bar).
-3. **Investigation — Suspects tab** (the cast).
-4. **Accusation modal** (picking the culprit — the tense moment).
-5. **Result popup** — a "Case Solved" / Perfect Investigation win.
-6. **Leaderboard** or **Season/Story map** (shows depth).
+### Screenshots (ready)
+`docs/screenshots/1-home.png` … `7-story.png` — captured from 2.0.0 and padded to
+1200×2400 (Play requires the long side to be at most twice the short side; raw
+1080×2400 captures are rejected). Upload all 7 in order and **delete the old ones**.
 
-Add a short caption bar to each (in Canva) like: "Solve a new case daily", "Inspect every clue", "Name the culprit", "Climb the ranks". Optional but boosts conversion.
+Optional caption bar per screenshot: "A new case every day", "Catch the lie",
+"Present the evidence", "Name who and how", "No sign-up — just play".
 
 ### How to capture screenshots
 - Run the app on a phone (the preview build, or Expo Go), navigate to each screen, and take a device screenshot.

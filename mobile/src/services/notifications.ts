@@ -1,82 +1,87 @@
 import { Platform } from "react-native";
-import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
-import { apiClient } from "./api";
 import i18n from "../i18n";
 import { colors } from "../theme";
 
 /**
- * Push notification registration for the Mystery Syndicate app.
- *
- * NOTE: remote push requires a development build (EAS) — it does NOT work in
- * Expo Go on SDK 53+. `registerForPushNotificationsAsync` is written to fail
- * soft (returns null) so the app still runs fine in Expo Go.
- *
- * Setup:  npx expo install expo-notifications expo-constants
- * and run `eas init` so `extra.eas.projectId` is populated in app.json.
+ * Local daily reminder — scheduled on the device, no push server involved.
+ * One repeating notification at 18:00 nudges the player toward today's case.
+ * Everything fails soft (Expo Go, permission denied) so the game never depends
+ * on it.
  */
 
-// Show notifications while the app is in the foreground.
+const REMINDER_HOUR = 18;
+const REMINDER_MINUTE = 0;
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
     shouldShowList: true,
-    shouldPlaySound: true,
+    shouldPlaySound: false,
     shouldSetBadge: false,
   }),
 });
 
-export async function registerForPushNotificationsAsync(): Promise<
-  string | null
-> {
+async function ensureChannel() {
+  if (Platform.OS !== "android") return;
+  // Android shows the channel name in Settings → Notifications, so it's localized.
+  await Notifications.setNotificationChannelAsync("default", {
+    name: i18n.t("notifications.channelDefault"),
+    importance: Notifications.AndroidImportance.DEFAULT,
+    lightColor: colors.amber,
+  });
+}
+
+export async function remindersEnabled(): Promise<boolean> {
   try {
-    if (Platform.OS === "android") {
-      // The channel id must stay "default" — it's what `defaultChannel` in the
-      // expo-notifications plugin points FCM at, and the backend sends no
-      // explicit channelId. `name` is different: Android shows it to the user in
-      // Settings → Notifications, where it used to read literally "default".
-      await Notifications.setNotificationChannelAsync("default", {
-        name: i18n.t("notifications.channelDefault"),
-        importance: Notifications.AndroidImportance.DEFAULT,
-        lightColor: colors.amber,
-      });
-    }
-
-    const { status: existing } = await Notifications.getPermissionsAsync();
-    let status = existing;
-    if (existing !== "granted") {
-      const requested = await Notifications.requestPermissionsAsync();
-      status = requested.status;
-    }
-    if (status !== "granted") return null;
-
-    const projectId =
-      Constants?.expoConfig?.extra?.eas?.projectId ??
-      Constants?.easConfig?.projectId;
-    if (!projectId) {
-      console.warn(
-        "No EAS projectId found — run `eas init` before requesting a push token.",
-      );
-      return null;
-    }
-
-    const token = (await Notifications.getExpoPushTokenAsync({ projectId }))
-      .data;
-    return token;
-  } catch (err) {
-    // Expected in Expo Go (no native push module) — fail soft.
-    console.warn("Push registration skipped/failed:", err);
-    return null;
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== "granted") return false;
+    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+    return scheduled.length > 0;
+  } catch {
+    return false;
   }
 }
 
-/** Register for push and send the Expo token to the backend. Call after login. */
-export async function syncPushToken(): Promise<void> {
-  const token = await registerForPushNotificationsAsync();
-  if (!token) return;
+/**
+ * Ask for permission (if needed) and (re)schedule the daily reminder in the
+ * current language. Returns whether reminders are now on.
+ */
+export async function enableReminders(): Promise<boolean> {
   try {
-    await apiClient.post("/users/me/push-token", { token });
+    await ensureChannel();
+    let { status } = await Notifications.getPermissionsAsync();
+    if (status !== "granted") status = (await Notifications.requestPermissionsAsync()).status;
+    if (status !== "granted") return false;
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: i18n.t("notifications.reminderTitle"),
+        body: i18n.t("notifications.reminderBody"),
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        hour: REMINDER_HOUR,
+        minute: REMINDER_MINUTE,
+        channelId: "default",
+      },
+    });
+    return true;
   } catch (err) {
-    console.warn("Failed to sync push token to backend:", err);
+    console.warn("Reminder scheduling failed:", err);
+    return false;
   }
+}
+
+export async function disableReminders(): Promise<void> {
+  try {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+  } catch {
+    // ignore
+  }
+}
+
+/** At launch: if reminders are on, reschedule so the text follows the language. */
+export async function refreshReminders(): Promise<void> {
+  if (await remindersEnabled()) await enableReminders();
 }

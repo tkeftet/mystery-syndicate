@@ -1,59 +1,37 @@
 ---
-title: Account & Data Deletion — Mystery Syndicate
+title: Data deletion — Mystery Syndicate
 ---
 
-# Account & Data Deletion — Mystery Syndicate
+# Data deletion — Mystery Syndicate
 
-**Last updated: July 6, 2026**
+**Last updated: December 11, 2026**
 
-This page explains how to delete your Mystery Syndicate account and the data
-associated with it. It applies to the Mystery Syndicate mobile game
-(package `com.doomedgamesstudio.mysterysyndicate`).
+> **Contact:** bakhti.oussamaa@gmail.com
 
-## Delete your account from inside the app
+## There is no account
 
-The fastest way to permanently delete your account and data:
+Since version 2.0, Mystery Syndicate has **no accounts and no sign-in**, and it
+does not send your game data to any server. There is nothing stored by us to
+delete.
 
-1. Open **Mystery Syndicate**.
-2. Go to **Profile → Settings → Privacy Settings**.
-3. Tap **Delete Account** and confirm.
+## Deleting your game data
 
-Your account is deleted immediately and this action cannot be undone.
+Your progress (detective name, level, coins, streak, solved cases, items) is
+saved only on your phone. You can erase it at any time:
 
-## Request deletion by email
+- In the app: **Profile → Reset progress**, or
+- In your phone settings: **Apps → Mystery Syndicate → Storage → Clear data**, or
+- By uninstalling the app.
 
-If you can no longer access the app (for example, you uninstalled it or lost
-access to your account), email us and we will delete your account and data on
-your behalf:
+## Data held by our providers
 
-**Contact:** [bakhti.oussamaa@gmail.com](mailto:bakhti.oussamaa@gmail.com)
+Advertising data is handled by Google AdMob; you can reset or delete your
+advertising ID in your device settings and change your ad consent in
+**Profile → Ad privacy choices**. Crash reports sent to Sentry contain no name or
+account and are deleted automatically according to Sentry's retention policy.
 
-Please send the request from the email address associated with your account, or
-include your in-game username, so we can locate and verify the account. We aim
-to process deletion requests within 30 days.
+## Older versions (before 2.0)
 
-## What is deleted
-
-When your account is deleted, we permanently remove the personal data linked to
-it, including:
-
-- Your account record (email, username, and authentication credentials)
-- Your gameplay progress (cases solved, scores, streaks, level, coins)
-- Your season and event participation and leaderboard entries
-- Your friends list and social connections
-- Cosmetic and reward ownership tied to your account
-
-## What may be retained
-
-We may retain a limited amount of information where required to:
-
-- Comply with legal, tax, or accounting obligations
-- Prevent fraud or abuse
-- Resolve disputes and enforce our agreements
-
-Any retained data is kept only as long as necessary for these purposes and is
-then deleted. Aggregated or anonymized data that can no longer be linked to you
-may be retained.
-
-For more detail on what we collect and why, see our
-[Privacy Policy](https://tkeftet.github.io/mystery_syndicate/privacy-policy.html).
+Accounts created in earlier test versions were stored on a server that has been
+shut down. To have any remaining data from such an account deleted, write to
+bakhti.oussamaa@gmail.com with your old username; we delete it within 30 days.
